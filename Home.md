@@ -125,3 +125,9 @@ javascript:(function() {
 ```
 
 NotebookLM用のブックマークレットが完成。
+
+## おまけ:ブラウザをテキストエディタのようにするブックマークレット
+
+```
+data:text/html, *{font-family: Consolas, Monospace; line-height:1.5em; caret-color: red;}
+```
