@@ -59,3 +59,69 @@ javascript:(function(){const existingModal=document.getElementById('lockModal');
 javascript:(function(){if(location.href.search(/[^0-9A-Z]([B0-9][0-9A-Z]{9})([^0-9A-Z]|$)/)!=-1){location.href='https://www.amazon.co.jp/dp/'+RegExp.$1;}})();
 ```
 
+## NotebookLM用に作成したブックマークレット
+
+### 選択範囲にあるURLをコピーする
+
+```javascript
+javascript:(function(){var selection=window.getSelection();var links=Array.from(selection.getRangeAt(0).cloneContents().querySelectorAll('a'));var urls=links.map(link=>link.href).join('\n');navigator.clipboard.writeText(urls).then(function(){alert('選択範囲のURLをクリップボードにコピーしました。');}).catch(function(error){alert('コピーに失敗しました: '+error);});})();
+```
+
+### バイブコーディングの制作過程
+
+下記は、Feloに入力したプロンプト。
+
+```
+【選択範囲にあるURLをコピーするブックマークレット】
+ブックマークレットを実行すると
+ページのURL (href=”{URL}”)を取得して、クリップボードにコピーする。
+```
+
+回答↓
+
+選択範囲にあるURLをコピーするためのブックマークレットを作成するには、以下のJavaScriptコードを使用できます。このコードは、選択したテキストの中に含まれるリンクのURLを取得し、クリップボードにコピーします。
+
+```javascript
+javascript:(function() {
+ var selection = window.getSelection();
+ var links = Array.from(selection.getRangeAt(0).cloneContents().querySelectorAll('a'));
+ var urls = links.map(link => link.href).join('\n');
+ navigator.clipboard.writeText(urls).then(function() {
+ alert('選択範囲のURLをクリップボードにコピーしました。');
+ }).catch(function(error) {
+ alert('コピーに失敗しました: ' + error);
+ });
+})();
+```
+
+このブックマークレットの動作は以下の通りです：
+ 1. 選択範囲の取得: window.getSelection()を使用して、ユーザーが選択したテキストを取得します。
+ 2. リンクの抽出: 選択範囲内のすべてのリンク（<a>タグ）を取得し、そのhref属性からURLを抽出します。
+ 3. クリップボードへのコピー: 抽出したURLを改行で区切り、navigator.clipboard.writeText()を使ってクリップボードにコピーします。
+ 4. 成功/失敗の通知: コピーが成功した場合はアラートで通知し、失敗した場合はエラーメッセージを表示します。
+このコードをブックマークとして保存するには、以下の手順を行ってください：
+ 1. ブラウザのブックマークバーを表示します。
+ 2. ブックマークバーを右クリックし、「ページを追加」または「ブックマークを追加」を選択します。
+ 3. 名前を適当に入力し、URL欄に上記のJavaScriptコードを貼り付けます。
+ 4. 保存して、必要なページで選択範囲を指定した後にこのブックマークレットを実行します。
+これにより、選択した範囲内のすべてのURLを簡単にコピーすることができます。
+
+さらに下記をプロンプトを追加。
+
+```
+以下のコードをブックマークレット用に変換して。
+
+javascript:(function() {
+    var selection = window.getSelection();
+    var links = Array.from(selection.getRangeAt(0).cloneContents().querySelectorAll('a'));
+    var urls = links.map(link => link.href).join('\n');
+    
+    navigator.clipboard.writeText(urls).then(function() {
+        alert('選択範囲のURLをクリップボードにコピーしました。');
+    }).catch(function(error) {
+        alert('コピーに失敗しました: ' + error);
+    });
+})();
+```
+
+NotebookLM用のブックマークレットが完成。
